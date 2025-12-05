@@ -1,0 +1,26 @@
+# Aquí se configuran los contenedores
+services:
+    calculator:
+      container_name: exu2-calculadora
+      image: calculator:v1.0.1
+      build:
+        context: ./client
+      args:
+       API_URl: http://localhost:8081/api-calc/suma
+      ports:
+        - "80:80"
+      networks: 
+        - exu2-crso-net
+    operations:
+      container_name: exu2-operaciones
+      image: operations:v1.0.1
+      build:
+        context: ./server
+      ports:
+        - "8081:80"
+      networks: 
+        - exu2-crso-net
+
+networks:
+    exu2-crso-net:
+      external: true
